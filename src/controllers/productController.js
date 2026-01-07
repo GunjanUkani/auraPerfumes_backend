@@ -5,11 +5,24 @@ const Product = require("../models/productModel");
 ========================= */
 exports.createProduct = async (req, res) => {
   try {
-    const { name, description, price } = req.body;
+    const { name, description, price, family, quantity, rating } = req.body;
 
-    if (!name || !price || !req.file) {
+    if (!name || !price) {
       return res.status(400).json({
-        message: "Name, price and image are required",
+        success: false,
+        message: "Name and price are required",
+      });
+    }
+
+    let imageUrl = '';
+    if (req.file) {
+      imageUrl = `/uploads/products/${req.file.filename}`;
+    } else if (req.body.imageUrl) {
+      imageUrl = req.body.imageUrl;
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: "Image is required",
       });
     }
 
@@ -17,7 +30,10 @@ exports.createProduct = async (req, res) => {
       name,
       description,
       price,
-      image: `/uploads/products/${req.file.filename}`,
+      image: imageUrl,
+      family: family || 'Woody',
+      quantity: quantity || 0,
+      rating: rating || 5,
     });
 
     res.status(201).json({

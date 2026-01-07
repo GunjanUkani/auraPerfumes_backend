@@ -1,3 +1,4 @@
+// productModel.js - Updated version
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
@@ -16,8 +17,23 @@ const productSchema = new mongoose.Schema(
       required: true,
     },
     image: {
-      type: String, // image path
+      type: String, // image path or URL
       required: true,
+    },
+    family: {
+      type: String,
+      enum: ['Woody', 'Floral', 'Fresh', 'Earthwy', 'Spicy', 'Fruity', 'Citrus'],
+      default: 'Woody'
+    },
+    quantity: {
+      type: Number,
+      default: 0
+    },
+    rating: {
+      type: Number,
+      min: 1,
+      max: 5,
+      default: 5
     },
     isActive: {
       type: Boolean,
